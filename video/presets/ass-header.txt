@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Luckiest Guy,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,2,0,1,10,7,5,40,40,0,1
+Style: Title,Luckiest Guy,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,2,0,1,10,7,5,40,40,0,1
+Style: Hook,Barlow Condensed Black,96,&H00D7EBF5,&H00D7EBF5,&H001E146E,&H001E146E,0,0,0,0,100,100,1,0,3,22,0,5,60,60,0,1
+Style: Card,Barlow Condensed SemiBold,54,&H00F5F5F5,&H00F5F5F5,&H00140C0C,&H00140C0C,0,0,0,0,100,100,0,0,3,26,0,5,90,90,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

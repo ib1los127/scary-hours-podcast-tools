@@ -1,0 +1,17 @@
+# Secrets and tokens — never commit
+secrets/*
+!secrets/.gitkeep
+!secrets/README.md
+
+# Runtime log (public post URLs only, but keep it local)
+posted-log.jsonl
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store

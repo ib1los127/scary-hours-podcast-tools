@@ -1,0 +1,7 @@
+# Used by video/lib, video/templates, video/gates, and video/longform_gates.py.
+# The clip-template also needs opencv-python for face tracking.
+# ffmpeg and ffprobe must be installed on the system PATH.
+numpy>=1.26
+pillow>=10.0
+scipy>=1.11
+opencv-python>=4.8

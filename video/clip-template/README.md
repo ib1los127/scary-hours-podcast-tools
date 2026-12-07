@@ -1,0 +1,9 @@
+# 02-clipcue-simple-template-v1 (locked 2026-12-02, host decision 11:41 PM ET)
+Layout (1080x1920, 30 fps): speaker band on top (face-tracked crop, overlays masked) -> name plate -> BOTTOM HALF:
+  * the real source footage (doc/page/video on the stream screen) live every frame whenever the recording shows it (c1: the doc), or
+  * ONE static text card (all rows visible from frame 1, no ticks, red-X, slide-ins or sounds) when no source footage exists.
+Captions: generated straight from the verified word list (words_for in pieces_def.py: alignment + REPL/ADD/DROP fixes), snapped to the voiced onset in the source RMS; never hand-typed.
+Audio: voice only, no music/SFX except the end scratch + outro VO. Voice pre-limited until loudnorm reports linear, final stage pure gain (-14 LUFS, TP<=-1.5).
+Gates (gates.py, all measure the rendered file): 1 frozen feed, 2 clean first word, 3 cue words, 4 final-mix additive residual + non-speech floor + linear-norm, 5 captions on top, 6 strict caption words vs ASR + speech coverage, 7 card fit, 8 plate switch, 9 chin, 10 outro/end hold, 11 source words, splice clicks, 12 full-rate freeze scan.
+Usage: edit pieces_def.py (CLIPS cuts, REPL/ADD/DROP) and specs.py (STATIC cards / plates); bash run_all.sh v4 c1 ...; python render.py cX v4 noop; python gates.py cX v4.
+An example style spec (paths localized) is at ../presets/reference-spec-v5.example.json. Work files go in $CLIP_WORK, which defaults to this folder's work/ directory. Point CLIP_SOURCE_A / CLIP_SOURCE_B at your source videos, YUNET_MODEL at a YuNet ONNX face-detection model, and CLIP_MUSIC / CLIP_OUTRO_VO / CLIP_SCRATCH_SFX / CLIP_OUT_DIR at optional mix assets and the output folder. Fonts are read from $CLIP_FONTS (defaults to ../fonts/). The logo defaults to ../brand/scary-hours-logo.png.

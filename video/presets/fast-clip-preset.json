@@ -1,0 +1,59 @@
+{
+ "_about": "Scary Hours default 'fast' short-clip style. v2 2026-11-29: faster, <=30s. v3 2026-11-29: bold Luckiest Guy captions with pop-in, mood-matched music. Per-clip spec needs source, transcript, name, workdir (absolute), out (absolute), top_crop, doc_crop, beats, hook, accent, cards, music, music_mood, sfx; optional music_env, cap_fx, break_before, sfx_gain.",
+ "max_total": 30.0,
+ "endcard_dur": 1.0,
+ "hook_dur": 1.7,
+ "hook_y": 250,
+ "cap_y": 962,
+ "max_words": 3,
+ "doc_y": 230,
+ "silence_db": -50,
+ "silence_min": 0.1,
+ "silence_keep": 0.07,
+ "edge_pad": 0.07,
+ "voice_lufs": -14.5,
+ "music_under_db": -20,
+ "music_swell_db": 9,
+ "sfx_db": -8,
+ "ass_header": "./ass-header.txt",
+ "music": {
+  "file": "./music/Five Armies.mp3",
+  "start": 95,
+  "credit": "\"Five Armies\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+ },
+ "beat_rules": "Each beat = whole sentences; spans start/end on word boundaries (auto-snapped to surrounding silence + 70 ms). Shorten only by dropping whole sentences and silences. Alternate zooms 1.0/1.15-1.2 so the visual changes every 2-3 s.",
+ "hide_caps_during_hook": false,
+ "cap_font": "Luckiest Guy (Google Fonts, OFL) - set in ass-header.txt Cap style: 104 px, white, 10 px black stroke, 7 px 47%-black drop shadow, spacing 2",
+ "cap_fs": 104,
+ "cap_char_w": 0.62,
+ "cap_pop": [
+  90,
+  80
+ ],
+ "accent_color": "&H0030C8FF&",
+ "cap_fx_rules": "Max 2-3 per clip, only on the funniest/biggest beats: tilt -6..+6 deg and scale 112-115%, optional Noto emoji PNG (./emoji, gstatic notoemoji, Apache-2.0). No constant bouncing - pop-in only (90->100% over 80 ms).",
+ "music_rule": "Pick the track PER CLIP to match the mood and record it in the spec as music_mood. Funny/absurd -> comedic/quirky (pizzicato, sneaky, goofy) at music_under_db -23 (busy mid-range masks speech), payoff = record scratch + music drop-out, music returns on end card. Tense/gotcha/serious -> dramatic/epic at -20 with a +9 dB swell on the payoff and an impact. Only CC BY 4.0 / CC0 tracks; put the credit line in the post/description.",
+ "music_library": {
+  "comedic": [
+   "Sneaky Snitch.mp3 (Kevin MacLeod, CC BY 4.0)",
+   "Monkeys Spinning Monkeys.mp3 (Kevin MacLeod, CC BY 4.0)",
+   "Investigations.mp3 (Kevin MacLeod, CC BY 4.0)",
+   "Fluffing a Duck.mp3 (Kevin MacLeod, CC BY 4.0)"
+  ],
+  "epic": [
+   "Five Armies.mp3",
+   "Crusade - Heavy Industry.mp3",
+   "Volatile Reaction.mp3",
+   "Impact Prelude.mp3 (all Kevin MacLeod, CC BY 4.0)"
+  ],
+  "dir": "./music"
+ },
+ "sfx_library": "whoosh.wav, impact.wav (synthesized), scratch.wav (0.32 s record scratch made from a slice of Sneaky Snitch, so covered by its CC BY credit). Keep SFX in gaps, never on top of a word.",
+ "comedic_pause": "For a deadpan payoff you may extend a span into the natural room tone after a line (snap:false) to make a beat for the scratch; never trim words.",
+ "vo_intro_option": {
+  "how": "Add \"vo_intro\" to the clip spec (see nov29/specC4.json). Make the audio + word times with tools/make_vo.py. The renderer prepends a VO piece (muted reaction shot from video_src, blurred lower half), shows the title in the bold Title style (Luckiest Guy 96, gold title_accent words, pop-in) in the lower half, word-timed VO captions at the seam, an optional small tag card (e.g. QURAN 18:94), then cuts into the cold open. Cards given in source seconds start after the VO automatically. Set hook to \"\" when using a VO title. Music starts under the VO; put a whoosh at the VO->cold-open cut (out-time = VO length).",
+  "voice_default": "edge-tts en-US-GuyNeural, rate +28%, pitch +0Hz (most natural/punchy of Guy/Christopher/Andrew/Brian/Roger tests; Guy was the only one whose 'Dhul-Qarnayn' came out recognisable). Aim 2-2.5 s of speech.",
+  "length_rule": "VO counts toward max_total 30 s; make room by dropping whole beats, never by trimming words.",
+  "verify": "Whisper often stops transcribing after a TTS->real-voice switch; verify the VO window (0-VO length) and the rest (from VO length) as separate transcriptions."
+ }
+}

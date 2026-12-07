@@ -1,0 +1,22 @@
+/* Page 1309 category rebuild — closing-band width only.
+   Paste into the page's <style id="shp-arg-body-1309"> (not site-wide).
+   These rules do nothing until #conclusion, #objections, the Related
+   pages group, and the closing question card are moved out of
+   .shp-arg-main and placed as siblings after .shp-arg-body.
+   Do not apply live until Wordpress has made that HTML move.
+
+   This replaces the old rule the draft dropped:
+     body.page-id-1309 .wp-block-post-content > .shp-arg-body ~ :nth-child(-n+24):not(.alignwide)
+   That selector cannot widen anything in the draft, because the draft
+   has no siblings after .shp-arg-body.
+
+   Do not re-add the #short-version { display:none } rule. The rebuild
+   has no #short-version block and no duplicate short-version content.
+   Do not re-add the unused .shp-objans / wp-block-columns mobile rules;
+   the draft has no column pairs. */
+
+body.page-id-1309 .wp-block-post-content > .shp-arg-body ~ .wp-block-group{
+  max-width:var(--wp--style--global--wide-size)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}

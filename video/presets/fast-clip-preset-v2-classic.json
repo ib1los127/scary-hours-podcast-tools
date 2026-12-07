@@ -1,0 +1,26 @@
+{
+ "_about": "FROZEN v2 style (Barlow captions, epic music) - used by specC2.json only.",
+ "max_total": 30.0,
+ "endcard_dur": 1.0,
+ "hook_dur": 1.7,
+ "hook_y": 250,
+ "cap_y": 962,
+ "max_words": 3,
+ "doc_y": 230,
+ "silence_db": -50,
+ "silence_min": 0.1,
+ "silence_keep": 0.07,
+ "edge_pad": 0.07,
+ "voice_lufs": -14.5,
+ "music_under_db": -20,
+ "music_swell_db": 9,
+ "sfx_db": -8,
+ "ass_header": "./ass-header-classic.txt",
+ "music": {
+  "file": "./music/Five Armies.mp3",
+  "start": 95,
+  "credit": "\"Five Armies\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+ },
+ "beat_rules": "Each beat = whole sentences; spans start/end on word boundaries (auto-snapped to surrounding silence + 70 ms). Shorten only by dropping whole sentences and silences. Alternate zooms 1.0/1.15-1.2 so the visual changes every 2-3 s.",
+ "hide_caps_during_hook": false
+}

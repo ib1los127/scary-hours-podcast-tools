@@ -1,0 +1,36 @@
+/* Shia Issues long-page sample (offline mockup). House style: #121212 panels, gold #f59e0b, Outfit/Manrope.
+   Scope: page 637 only. Nothing here is live. */
+body.page-id-637 .wp-block-post-content details.shp-fold{margin:32px auto 0;max-width:var(--wp--style--global--wide-size);background:#121212;border:1px solid rgba(255,255,255,.12);border-radius:10px}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary{list-style:none;cursor:pointer;position:relative;padding:16px 52px 16px 18px;font-family:var(--shp-head);font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f59e0b;border-left:3px solid #f59e0b;border-radius:10px 10px 0 0}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary::-webkit-details-marker{display:none}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary::marker{content:none}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #f59e0b;border-bottom:2px solid #f59e0b;transform:rotate(45deg)}
+body.page-id-637 .wp-block-post-content details.shp-fold[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary:hover{background:rgba(255,255,255,.03)}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary:focus-visible{outline:2px solid #f59e0b;outline-offset:-2px}
+body.page-id-637 .wp-block-post-content details.shp-fold[open]>summary{border-bottom:1px solid rgba(255,255,255,.12)}
+/* cards inside a fold: the first one needs no extra top gap; cards keep their own wide layout */
+body.page-id-637 .wp-block-post-content details.shp-fold>.wp-block-columns,body.page-id-637 .wp-block-post-content details.shp-fold>.wp-block-group{max-width:none!important;margin-left:16px!important;margin-right:16px!important}
+body.page-id-637 .wp-block-post-content details.shp-fold>summary+*{margin-top:20px!important}
+body.page-id-637 .wp-block-post-content details.shp-fold>*:last-child{margin-bottom:20px!important}
+body.page-id-637 .wp-block-post-content details.shp-fold .wp-block-columns{align-items:stretch}
+/* folded extra quotes use the page's tq look; the quote box keeps its own style inside */
+body.page-id-637 .wp-block-post-content details.shp-qfold>.book-page{margin-top:6px!important;margin-bottom:10px!important}
+/* back to top: discreet */
+body.page-id-637 .wp-block-post-content p.shp-top{max-width:var(--wp--style--global--wide-size);margin:10px auto 0;text-align:right;font-family:var(--shp-head);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+body.page-id-637 .wp-block-post-content p.shp-top a{color:#a3a3a3;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+body.page-id-637 .wp-block-post-content p.shp-top a:hover,body.page-id-637 .wp-block-post-content p.shp-top a:focus-visible{color:#f59e0b;border-bottom-color:#f59e0b}
+body.page-id-637 .wp-block-post-content .shp-menu-item{padding-left:10px;border-left:2px solid transparent}
+body.page-id-637 .wp-block-post-content .shp-menu-item.is-current{border-left-color:#f59e0b;background:rgba(245,158,11,.08)}
+body.page-id-637 .wp-block-post-content #shp-top{scroll-margin-top:0}
+body.page-id-637 .wp-block-post-content :is(#argument-1,#argument-2,#argument-3,#argument-4,#argument-1-evidence,#argument-2-evidence,#argument-3-evidence,#argument-4-evidence){scroll-margin-top:24px}
+/* the page's old rule `.shp-arg-body ~ :nth-child(-n+49)` counts positions; folding moves the tail (Related pages, closing cards) under 49, so pin it back to the normal text width it had */
+body.page-id-637 .wp-block-post-content > .shp-arg-body ~ .shp-tail.shp-tail:nth-child(n):not(.alignwide),body.page-id-637 .wp-block-post-content > .shp-tail.shp-tail{max-width:var(--wp--style--global--content-size)!important;margin-left:auto!important;margin-right:auto!important}
+/* desktop: sticky left rail */
+@media (min-width:901px){
+ body.page-id-637 .wp-block-post-content .shp-arg-body > #on-this-page{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+}
+@media (max-width:900px){
+ body.page-id-637 .wp-block-post-content details.shp-fold{margin-top:24px}
+ body.page-id-637 .wp-block-post-content details.shp-fold>.wp-block-columns,body.page-id-637 .wp-block-post-content details.shp-fold>.wp-block-group{margin-left:10px!important;margin-right:10px!important}
+}

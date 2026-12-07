@@ -1,0 +1,248 @@
+{
+  "source": "./source.mp4",
+  "workdir": "./work",
+  "name": "C5",
+  "transcript": "./clipwords.json",
+  "out": "./out/01-gog-magog-stones-v5.mp4",
+  "top_crop": [
+    552,
+    0,
+    416,
+    370
+  ],
+  "doc_crop": [
+    410,
+    371,
+    675,
+    349
+  ],
+  "beats": [
+    {
+      "spans": [
+        [
+          4956.02,
+          4959.92
+        ]
+      ],
+      "zooms": [
+        1.0,
+        1.18,
+        1.0
+      ]
+    },
+    {
+      "spans": [
+        [
+          4739.55,
+          4744.77
+        ]
+      ],
+      "zooms": [
+        1.1,
+        1.0
+      ],
+      "highlight": [
+        118,
+        222
+      ]
+    },
+    {
+      "spans": [
+        [
+          4905.04,
+          4912.02
+        ]
+      ],
+      "zooms": [
+        1.15,
+        1.0
+      ]
+    },
+    {
+      "spans": [
+        [
+          4961.93,
+          4963.99
+        ]
+      ],
+      "zooms": [
+        1.0
+      ],
+      "snap": false
+    },
+    {
+      "spans": [
+        [
+          4981.46,
+          4982.64
+        ]
+      ],
+      "zooms": [
+        1.2
+      ]
+    },
+    {
+      "spans": [
+        [
+          4984.86,
+          4988.92
+        ]
+      ],
+      "zooms": [
+        1.0
+      ]
+    },
+    {
+      "spans": [
+        [
+          4989.45,
+          4992.25
+        ]
+      ],
+      "zooms": [
+        1.2
+      ],
+      "snap": false
+    }
+  ],
+  "hook": "",
+  "accent": [
+    "gog",
+    "magog",
+    "stone",
+    "stones",
+    "999",
+    "symbolic",
+    "hot",
+    "got"
+  ],
+  "fix_at": [
+    [
+      4716.13,
+      "reply"
+    ],
+    [
+      4906.26,
+      "Gog"
+    ],
+    [
+      4908.64,
+      "Magog"
+    ]
+  ],
+  "phrase_fix": [],
+  "cards": [
+    [
+      4955.8,
+      99999,
+      "SAHIH AL-BUKHARI 3348",
+      1135
+    ]
+  ],
+  "sfx": [
+    [
+      "whoosh",
+      2.567
+    ],
+    [
+      "whoosh",
+      4739.6
+    ],
+    [
+      "scratch",
+      4991.95
+    ]
+  ],
+  "music": {
+    "file": "./music/Sneaky Snitch.mp3",
+    "start": 0.3,
+    "credit": "\"Sneaky Snitch\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "music_mood": "funny/absurd -> comedic",
+  "music_env": [
+    [
+      0,
+      0
+    ],
+    [
+      4744.8,
+      0
+    ],
+    [
+      4904.98,
+      -6
+    ],
+    [
+      4912.35,
+      -6
+    ],
+    [
+      4961.95,
+      0
+    ],
+    [
+      4991.92,
+      0
+    ],
+    [
+      4992.04,
+      -40
+    ],
+    [
+      4992.2,
+      -40
+    ],
+    [
+      "end",
+      4
+    ]
+  ],
+  "sfx_gain": {
+    "whoosh": -8,
+    "scratch": -4
+  },
+  "break_before": [
+    "hot",
+    "stone"
+  ],
+  "cap_fx": [
+    {
+      "match": "hot stones",
+      "tilt": -6,
+      "scale": 115,
+      "emoji": "./emoji/emoji_u1f525.png"
+    },
+    {
+      "match": "stone is",
+      "emoji": "./emoji/emoji_u1faa8.png",
+      "emoji_size": 120
+    },
+    {
+      "match": "got it",
+      "tilt": 5,
+      "scale": 115
+    }
+  ],
+  "music_under_db": -23,
+  "vo_intro": {
+    "audio": "./vo/vo-intro-dhulqarnayn.wav",
+    "words": "./vo/vo-intro-dhulqarnayn.words.json",
+    "voice": "edge-tts en-US-GuyNeural, rate +28%, pitch +0Hz, light comp/EQ",
+    "text": "The Dhul-Qarnayn story in the Quran has Muslims down bad.",
+    "video_src": 4976.6,
+    "zooms": [
+      1.15
+    ],
+    "doc": null,
+    "gain_db": 1.5,
+    "title": "The Dhul-Qarnayn\\Nstory has\\NMuslims down bad",
+    "title_accent": [
+      "DHUL-QARNAYN",
+      "DOWN",
+      "BAD"
+    ],
+    "title_y": 1330,
+    "tag": "QURAN 18:94",
+    "tag_y": 1560
+  }
+}

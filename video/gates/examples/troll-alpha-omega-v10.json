@@ -1,0 +1,15 @@
+{
+  "video": "./examples/finished-clip.mp4",
+  "meta": "./examples/meta.json",
+  "label": "./examples/label.png",
+  "frames_dir": "./examples/frames",
+  "vo_dur": "./examples/vo_dur.json",
+  "boundary_y": 339,
+  "plate_box": [
+    10,
+    10,
+    884,
+    138
+  ],
+  "notes": "Example layout for a trolling-style vertical clip. Point these paths at your own finished file, timeline JSON, label PNG, source frames, and VO-duration list. The numeric fields (boundary_y, plate_box) came from an approved production check and can be changed per clip."
+}

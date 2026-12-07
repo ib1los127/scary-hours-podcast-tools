@@ -1,0 +1,118 @@
+/* Ten strongest points — ready-to-paste into <style id="shp-redesign">.
+   Site-wide CSS currently flattens this box: inline #1c1f24 fills, 14px radius,
+   box-shadow, and gold #f59e0b text all lose to !important rules, so the box
+   renders as unstyled body text (transparent, gray label, gray numbers).
+   These rules restore an approved-palette panel and make the list scannable.
+   Do not apply live until DESIGN says so. */
+
+body.page .wp-block-post-content .tsp-wrap{
+  margin-top:32px !important;
+  margin-bottom:0 !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points{
+  background:#121212 !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:#f4f4f4 !important;
+  padding:22px clamp(16px,2.6vw,26px) 18px !important;
+  margin-top:0 !important;
+  margin-bottom:32px !important;
+  scroll-margin-top:16px;
+}
+
+body.page .wp-block-post-content #ten-strongest-points > p:first-child{
+  font-family:Outfit,"Inter",system-ui,sans-serif !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+  letter-spacing:.28em !important;
+  line-height:1.2 !important;
+  text-transform:uppercase !important;
+  color:#a3a3a3 !important;
+  margin:0 0 8px !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points > p:nth-of-type(2){
+  font-family:Manrope,"Inter",system-ui,sans-serif !important;
+  font-size:15px !important;
+  font-weight:400 !important;
+  color:#a3a3a3 !important;
+  margin:0 0 14px !important;
+  line-height:1.45 !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol{
+  margin:0 !important;
+  padding-left:0 !important;
+  list-style:none !important;
+  counter-reset:tsp;
+  color:#f59e0b !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li{
+  position:relative;
+  margin:0 0 10px !important;
+  padding-left:28px;
+  color:#f4f4f4;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li:last-child{
+  margin-bottom:0 !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li::before{
+  content:counter(tsp) ".";
+  counter-increment:tsp;
+  position:absolute;
+  left:0;
+  top:0;
+  color:#f59e0b !important;
+  font-family:Outfit,"Inter",system-ui,sans-serif !important;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.45;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li > p:first-child{
+  color:#f4f4f4 !important;
+  font-weight:700 !important;
+  margin:0 0 3px !important;
+  font-size:15px !important;
+  line-height:1.45 !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li > p + p{
+  color:#a3a3a3 !important;
+  font-weight:400 !important;
+  margin:0 !important;
+  font-size:15px !important;
+  line-height:1.5 !important;
+}
+
+body.page .wp-block-post-content #ten-strongest-points ol > li > p + p strong{
+  color:#f4f4f4 !important;
+  font-weight:700 !important;
+}
+
+/* Two columns on desktop so ten points fit in one glance. Phone stays one column. */
+@media (min-width:900px){
+  body.page .wp-block-post-content #ten-strongest-points ol{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:40px;
+    row-gap:0;
+  }
+}
+
+/* Closing fork line present on all 24 pages (a <p> after the <ol>).
+   Keep it full width under both columns, and visually separate it from the list. */
+body.page .wp-block-post-content #ten-strongest-points > ol + p{
+  margin:16px 0 0 !important;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.12);
+  color:#f4f4f4 !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+  line-height:1.5 !important;
+}

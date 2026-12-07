@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets and local runtime (never commit)
+secrets/*
+!secrets/.gitkeep
+!secrets/README.md
+posted-log.jsonl
+.env
+.env.*
+
+# Local work products and media (source footage, mixes, renders)
+work/
+out/
+clips/
+packs/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+fonts/*.ttf
+fonts/*.otf
+fonts/*.woff*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
