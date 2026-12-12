@@ -33,3 +33,6 @@ fonts/*.woff*
 Thumbs.db
 .idea/
 .vscode/
+
+# Local-only viewer usernames for gate 03 (never commit)
+usernames.local.txt

@@ -9,14 +9,20 @@ MP4=os.environ.get('CLIP_GATE_VIDEO', os.path.join(os.environ.get('CLIP_OUT_DIR'
 RI=json.load(open(f'{OUT}/render_info_{V}.json')); TA=RI['total_a']; PIECES=RI['timeline']
 GR=RI['groups']; R={}
 P3=json.load(open(f'{OUT}/pieces_{V}.json'))
-CUE={'clip','clips','sarah','aya','sara'}
+CUE={'clip','clips'}
 EQ={'20':'twenty','10':'ten','30':'thirty'}
 # words resolved by a tight-window check (word -> evidence); see edit-plan.md
 VERIFIED=json.load(open(f'{WD}/verified_words.json')) if __import__('os').path.exists(f'{WD}/verified_words.json') else {}
 def vkey(ver,w,t):
     n=norm(w); return n in ver or any(k.startswith(n+'@') and abs(float(k.split('@')[1])-t)<0.5 for k in ver)
+def load_usernames():
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'usernames.local.txt')
+    if not os.path.exists(f):
+        print('gate 03: usernames.local.txt not found, running with no username cue words',file=sys.stderr); return set()
+    return {norm(l) for l in open(f) if l.strip() and not l.strip().startswith('#')}-{''}
 FUNC={'to','is','a','was','you','it','the','and','of','i','so','at','in','that','for'}
 def norm(w): w=re.sub(r"[^a-z0-9*]","",w.lower().replace("*","u")); return EQ.get(w,w)
+CUE|=load_usernames()
 def sim(a,b):
     a,b=norm(a),norm(b)
     if a==b: return 1.0
