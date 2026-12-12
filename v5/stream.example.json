@@ -1,0 +1,23 @@
+{
+  "name": "restream-YYYY-MM-DD",
+  "src": "/workspace/video-editor/raw/restream-YYYY-MM-DD/recording.mp4",
+  "transcript": "/workspace/video-editor/raw/restream-YYYY-MM-DD/restream-transcript.txt",
+  "compact": "/workspace/video-editor/raw/restream-YYYY-MM-DD/compact.txt",
+  "pipe": "/workspace/video-editor/restream-MMDD",
+  "python": "/path/to/venv/bin/python",
+  "fa_python": "/path/to/face-venv/bin/python",
+  "face_model": "/path/to/face_landmarker.task",
+  "camera_crop": "640:720:0:0",
+  "lip_baseline_ms": null,
+  "lip_tol_ms": 45,
+  "step_alarm_ms": 80,
+  "bilabial_target_ms": -128,
+  "names_off_screen": ["NAME1", "NAME2"],
+  "usernames": ["USERNAME1", "USERNAME2"],
+  "curse_words": [],
+  "bitrate_mbps": [5.6, 20.0],
+  "freeze_diff": 0.05,
+  "freeze_pad_s": 0.5,
+  "g36_mode": "warn",
+  "deliver_dir": "/workspace/shared/packages/restream-YYYY-MM-DD-clips"
+}
