@@ -1,0 +1,21 @@
+{
+  "name": "bid-cost-test",
+  "version": "1.0.0",
+  "description": "Measures what one bid set costs on the Claude API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "mupdf": "^1.28.6",
+    "pdf-lib": "^1.17.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

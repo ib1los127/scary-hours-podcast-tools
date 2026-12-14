@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid Cost Test</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5d6675; --line:#d9dde4; --bg:#f6f7f9; --accent:#1f5fbf; --warn:#a15c00; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .note { color: var(--muted); margin: 0 0 20px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  label { display:block; font-weight:600; margin: 8px 0 4px; }
+  input[type=password], input[type=text], select { padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; min-width:220px; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; margin: 8px 8px 0 0; }
+  button.primary { background: var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .msg { margin-top:8px; }
+  .msg.bad { color: var(--bad); }
+  .msg.warn { color: var(--warn); }
+  table { border-collapse: collapse; width:100%; margin-top:8px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight:600; font-size:13px; }
+  td.num, th.num { text-align:right; }
+  .total { font-size: 26px; font-weight: 700; margin: 12px 0 0; }
+  .small { color: var(--muted); font-size: 13px; }
+  pre { white-space: pre-wrap; word-wrap: break-word; background: var(--bg); border:1px solid var(--line); border-radius:6px; padding:12px; max-height: 600px; overflow:auto; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .hidden { display:none; }
+  .sheetBox { max-height: 360px; overflow:auto; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  .sheetBox table { margin-top:0; }
+  .sheetBox select { margin:0; }
+  tr.on td { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bid Cost Test</h1>
+  <p class="note">Private test tool. Each run spends API credits.</p>
+
+  <section id="pwBox">
+    <h2>Password</h2>
+    <label for="pw">App password (the APP_PASSWORD secret)</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <button class="primary" id="pwBtn">Unlock</button>
+    <div class="msg" id="pwMsg"></div>
+  </section>
+
+  <div id="app" class="hidden">
+    <section>
+      <h2>1. Bid set</h2>
+      <input type="file" id="pdf" accept="application/pdf">
+      <button class="primary" id="uploadBtn">Upload</button>
+      <div class="msg" id="fileMsg"></div>
+    </section>
+
+    <section>
+      <h2>2. Zoomed sheets</h2>
+      <p class="small">The PDF reaches Claude at low resolution, so chosen pages also go as sharp, zoomed-in images. Each page has its own detail level. The mechanical sheets are picked for you: the duct floor plan at Finest (duct is measured by scale), schedules and specs at Normal. Sharper costs more: each image is about 4,480 input tokens, about 3.6 cents on Fable.</p>
+      <div id="sheetList" class="small"></div>
+      <div class="sheetBox"><table><thead><tr><th>PDF page</th><th>Sheet</th><th>Zoom detail</th></tr></thead><tbody id="sheetRows"></tbody></table></div>
+      <button id="zoomBtn">Remake zoom images</button>
+      <div class="msg" id="zoomMsg"></div>
+    </section>
+
+    <section>
+      <h2>3. Settings</h2>
+      <div class="row">
+        <div><label for="model">Model</label><select id="model"></select></div>
+        <div><label for="effort">Effort</label><select id="effort"></select></div>
+      </div>
+      <button id="countBtn">Count input tokens (free)</button>
+      <div class="msg" id="countMsg"></div>
+    </section>
+
+    <section>
+      <h2>4. Run</h2>
+      <button class="primary" id="runBtn">Run this bid (spends API credits)</button>
+      <div class="msg" id="runMsg"></div>
+    </section>
+
+    <section id="resultBox" class="hidden">
+      <h2>Cost of this run</h2>
+      <div id="facts" class="small"></div>
+      <table>
+        <thead><tr><th>Tokens</th><th class="num">Count</th><th class="num">$ per million</th><th class="num">Cost</th></tr></thead>
+        <tbody id="costRows"></tbody>
+      </table>
+      <p class="total" id="total"></p>
+      <p class="small">Output tokens include Claude's hidden thinking, which is billed as output.</p>
+      <div class="msg warn" id="notes"></div>
+    </section>
+
+    <section id="outputBox" class="hidden">
+      <h2>What Claude returned</h2>
+      <button id="copyBtn">Copy output</button>
+      <button id="dlBtn">Download output (.md)</button>
+      <pre id="output"></pre>
+    </section>
+
+    <section>
+      <h2>All runs</h2>
+      <table>
+        <thead><tr><th>When</th><th>File</th><th>Model</th><th>Effort</th><th class="num">Zoom tiles</th><th class="num">Input</th><th class="num">Output</th><th class="num">Cost</th><th class="num">Seconds</th></tr></thead>
+        <tbody id="runRows"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let password = sessionStorage.getItem("bct-pw") || "";
+let config = null;
+let pollTimer = null;
+let lastText = "";
+let lastEstimate = null;
+
+const money = (n) => "$" + Number(n || 0).toFixed(4);
+const num = (n) => Number(n || 0).toLocaleString();
+
+function setMsg(el, text, kind) {
+  el.textContent = text || "";
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), "x-app-password": password } });
+  let body = {};
+  try { body = await res.json(); } catch {}
+  if (!res.ok) {
+    const err = new Error(body.error || ("Request failed (" + res.status + ")"));
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+async function unlock() {
+  password = $("pw").value || password;
+  try {
+    config = await api("/api/config");
+    sessionStorage.setItem("bct-pw", password);
+    $("pwBox").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    fillSettings();
+    showFile(config.current);
+    showZoom(config.zoom, true);
+    renderRuns(config.runs);
+    if (!config.keySet) setMsg($("fileMsg"), "Add ANTHROPIC_API_KEY in Secrets, then restart the app.", "bad");
+    poll();
+  } catch (err) {
+    sessionStorage.removeItem("bct-pw");
+    setMsg($("pwMsg"), err.message, "bad");
+  }
+}
+
+function fillSettings() {
+  $("model").innerHTML = "";
+  for (const m of config.models) {
+    const o = document.createElement("option");
+    o.value = m.id; o.textContent = m.label + " (" + m.id + ")";
+    if (m.id === config.defaultModel) o.selected = true;
+    $("model").appendChild(o);
+  }
+  $("effort").innerHTML = "";
+  for (const e of config.efforts) {
+    const o = document.createElement("option");
+    o.value = e; o.textContent = e;
+    if (e === config.defaultEffort) o.selected = true;
+    $("effort").appendChild(o);
+  }
+}
+
+function showFile(f) {
+  if (!f) return;
+  setMsg($("fileMsg"), f.name + " · " + (f.sizeBytes / 1048576).toFixed(1) + " MB · " + f.pages + " pages · uploaded");
+  const named = (f.sheets || []).filter((s) => s.sheet);
+  $("sheetList").textContent = named.length ? "" : "No sheet numbers could be read from the title blocks; pick the pages to zoom below.";
+  const rows = $("sheetRows");
+  rows.innerHTML = "";
+  for (const s of f.sheets || []) {
+    const tr = document.createElement("tr");
+    const sel = document.createElement("select");
+    sel.dataset.page = s.page;
+    for (const d of config.details) {
+      const o = document.createElement("option");
+      o.value = d.id; o.textContent = d.label;
+      sel.appendChild(o);
+    }
+    sel.value = s.suggested || "off";
+    sel.onchange = () => tr.classList.toggle("on", sel.value !== "off");
+    tr.classList.toggle("on", sel.value !== "off");
+    const td1 = document.createElement("td"); td1.textContent = s.page;
+    const td2 = document.createElement("td"); td2.textContent = (s.sheet || "—") + (s.mechanical ? " (mechanical)" : "");
+    const td3 = document.createElement("td"); td3.appendChild(sel);
+    tr.append(td1, td2, td3);
+    rows.appendChild(tr);
+  }
+}
+
+function zoomSelects() {
+  return [...document.querySelectorAll("#sheetRows select")];
+}
+
+function showZoom(z, fillInput) {
+  if (!z) return;
+  if (fillInput && z.plan) {
+    const byPage = new Map(z.plan.map((p) => [p.page, p.detail]));
+    for (const sel of zoomSelects()) {
+      sel.value = byPage.get(Number(sel.dataset.page)) || "off";
+      sel.closest("tr").classList.toggle("on", sel.value !== "off");
+    }
+  }
+  if (z.state === "working") {
+    const step = z.total ? "uploading " + z.done + " of " + z.total + " images" : "drawing page " + Math.min(z.rendered + 1, z.pages.length) + " of " + z.pages.length;
+    setMsg($("zoomMsg"), "Making zoom images… " + step);
+  } else if (z.state === "ready") {
+    setMsg($("zoomMsg"), z.tiles
+      ? "Ready: " + z.tiles + " zoomed images (about " + num(z.tileTokens) + " tokens, ≈ " + money(z.tileTokens * 8 / 1e6) + " on Fable). " +
+        (z.perPage || []).map((p) => "Page " + p.page + ": " + p.tiles + " images").join(" · ") + "."
+      : "No pages are zoomed. Claude will read the PDF only.");
+  } else if (z.state === "error") {
+    setMsg($("zoomMsg"), "Zoom images failed: " + z.error, "bad");
+  } else {
+    setMsg($("zoomMsg"), "");
+  }
+}
+
+async function remakeZoom() {
+  const plan = zoomSelects().filter((s) => s.value !== "off").map((s) => ({ page: Number(s.dataset.page), detail: s.value }));
+  $("zoomBtn").disabled = true;
+  try {
+    const body = await api("/api/zoom", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan }) });
+    lastEstimate = null;
+    setMsg($("countMsg"), "");
+    showZoom(body.zoom, true);
+    poll();
+  } catch (err) {
+    setMsg($("zoomMsg"), err.message, "bad");
+  } finally {
+    $("zoomBtn").disabled = false;
+  }
+}
+
+async function uploadPdf() {
+  const file = $("pdf").files[0];
+  if (!file) return setMsg($("fileMsg"), "Choose a PDF first.", "bad");
+  const fd = new FormData();
+  fd.append("pdf", file);
+  $("uploadBtn").disabled = true;
+  setMsg($("fileMsg"), "Uploading…");
+  try {
+    const body = await api("/api/upload", { method: "POST", body: fd });
+    lastEstimate = null;
+    setMsg($("countMsg"), "");
+    showFile(body.current);
+    showZoom(body.zoom, true);
+    poll();
+  } catch (err) {
+    setMsg($("fileMsg"), err.message, "bad");
+  } finally {
+    $("uploadBtn").disabled = false;
+  }
+}
+
+async function countTokens() {
+  $("countBtn").disabled = true;
+  setMsg($("countMsg"), "Counting…");
+  try {
+    const body = await api("/api/count", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: $("model").value }) });
+    lastEstimate = body;
+    setMsg($("countMsg"), num(body.inputTokens) + " input tokens" + (body.tiles ? " (" + num(body.imageTokens) + " of them for " + body.tiles + " zoomed images)" : "") + " ≈ " + money(body.inputDollars) + " of input on " + body.model + ". Output (including thinking) comes on top of that.");
+  } catch (err) {
+    setMsg($("countMsg"), err.message, "bad");
+  } finally {
+    $("countBtn").disabled = false;
+  }
+}
+
+async function runBid() {
+  const model = $("model").value, effort = $("effort").value;
+  const est = lastEstimate && lastEstimate.model === model
+    ? "Input alone is about " + money(lastEstimate.inputDollars) + " (" + num(lastEstimate.inputTokens) + " tokens); output is extra."
+    : "Use \"Count input tokens\" first if you want an input estimate.";
+  if (!confirm("Run this bid on " + model + " at " + effort + " effort?\n\nThis spends API credits. " + est)) return;
+  try {
+    await api("/api/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model, effort }) });
+    setMsg($("runMsg"), "Started…");
+    $("runBtn").disabled = true;
+    poll();
+  } catch (err) {
+    setMsg($("runMsg"), err.message, "bad");
+  }
+}
+
+async function poll() {
+  clearTimeout(pollTimer);
+  let s;
+  try { s = await api("/api/status"); } catch (err) { setMsg($("runMsg"), err.message, "bad"); return; }
+  if (s.runs) renderRuns(s.runs);
+  showZoom(s.zoom, false);
+  const zoomWorking = s.zoom && s.zoom.state === "working";
+  if (s.state === "running") {
+    $("runBtn").disabled = true;
+    const phases = { sending: "Sending the set", reading: "Reading the set", thinking: "Thinking (hidden, billed as output)", writing: "Writing the answer" };
+    let line = "Running on " + s.model + " · " + Math.round(s.elapsed) + " s · " + (phases[s.phase] || "Working");
+    if (s.phase === "writing") line += " · about " + num(s.answerTokensEstimate) + " answer tokens so far";
+    setMsg($("runMsg"), line);
+    pollTimer = setTimeout(poll, 2000);
+    return;
+  }
+  if (zoomWorking) pollTimer = setTimeout(poll, 2000);
+  if (s.state === "idle") return;
+  $("runBtn").disabled = false;
+  if (s.state === "error") setMsg($("runMsg"), s.error + " (after " + Math.round(s.elapsed) + " s)", "bad");
+  if (s.state === "done") { setMsg($("runMsg"), "Finished in " + s.elapsed.toFixed(1) + " s."); showResult(s); }
+}
+
+function showResult(s) {
+  $("resultBox").classList.remove("hidden");
+  $("outputBox").classList.remove("hidden");
+  const pages = s.file?.pages || 0;
+  $("facts").textContent = "Model: " + s.modelUsed + " · Effort: " + s.effort + " · Stop reason: " + s.stopReason +
+    " · Run time: " + s.elapsed.toFixed(1) + " s · " + pages + " pages · " + (s.zoomTiles || 0) + " zoomed images · " + money(pages ? s.cost.total / pages : 0) + " per page";
+  $("costRows").innerHTML = "";
+  for (const r of s.cost.rows) {
+    const tr = document.createElement("tr");
+    for (const [v, cls] of [[r.kind, ""], [num(r.tokens), "num"], ["$" + r.rate.toFixed(2), "num"], [money(r.dollars), "num"]]) {
+      const td = document.createElement("td"); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td);
+    }
+    $("costRows").appendChild(tr);
+  }
+  $("total").textContent = "Total: " + money(s.cost.total);
+  $("notes").textContent = (s.notes || []).join(" ");
+  lastText = s.text || "";
+  $("output").textContent = lastText || "(no text came back)";
+}
+
+function renderRuns(list) {
+  $("runRows").innerHTML = "";
+  for (const r of (list || []).slice().reverse()) {
+    const tr = document.createElement("tr");
+    const cells = [
+      [new Date(r.at).toLocaleString(), ""], [r.file, ""], [r.model, ""], [r.effort, ""],
+      [r.zoomTiles ?? 0, "num"], [num(r.inputTokens), "num"], [num(r.outputTokens), "num"], [money(r.dollars), "num"], [r.seconds, "num"],
+    ];
+    for (const [v, cls] of cells) { const td = document.createElement("td"); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td); }
+    $("runRows").appendChild(tr);
+  }
+}
+
+$("pwBtn").onclick = unlock;
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+$("uploadBtn").onclick = uploadPdf;
+$("countBtn").onclick = countTokens;
+$("zoomBtn").onclick = remakeZoom;
+$("runBtn").onclick = runBid;
+$("copyBtn").onclick = () => navigator.clipboard.writeText(lastText);
+$("dlBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lastText], { type: "text/markdown" }));
+  a.download = "bid-output.md";
+  a.click();
+};
+if (password) unlock();
+</script>
+</body>
+</html>

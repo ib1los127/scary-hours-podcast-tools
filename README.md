@@ -20,6 +20,7 @@ The tooling was built with AI agents directed by the host. What is here is real 
 | `wordpress-design/` | CSS (and one small JS file) used to style the public site: the black-and-white redesign, readability fixes, quote blocks, a homepage objections band, and long-page fold/rail behavior. |
 | `content-tools/` | Python helpers that emit WordPress Gutenberg block markup for argument pages, plus a Puppeteer script that inspects the site's subscribe overlay. |
 | `social/autopost/` | A self-hosted poster for approved short clips to YouTube Shorts, TikTok, and Instagram Reels. It does not post to X. Credentials are read from environment variables or a gitignored `secrets/` folder. |
+| `bid-reviewer/` | A Node.js test app for reviewing construction bids: it sends one bid drawing set (PDF) to the Claude API, with zoomed image tiles of the mechanical sheets, and shows the materials list, the trade-conflict "hits" and what the run cost. See that folder's README. |
 
 ## Requirements
 
@@ -138,6 +139,16 @@ python3 post.py --platform youtube --video /path/to/clip.mp4 --meta ./fixtures/c
 ```
 
 Live posting needs developer apps that you create yourself. Follow `social/autopost/SETUP.md`, then hand client IDs and secrets in a secure form (not in chat). `python3 auth.py <platform>` stores refresh tokens in `secrets/` (mode 600, gitignored). The poster refuses a file whose status is not `APPROVED` unless you pass `--force`. It does not post to X.
+
+### Bid reviewer
+
+```bash
+cd bid-reviewer
+npm install
+ANTHROPIC_API_KEY=... APP_PASSWORD=... npm start
+```
+
+Then open http://localhost:3000. Both values are read from the environment; never put them in a file. Each run spends API credits. Runs are logged to `bid-reviewer/data/`, which is gitignored.
 
 ## What this repo is not
 
